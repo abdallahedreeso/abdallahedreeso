@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-export type WindowId = "about" | "projects" | "skills" | "contact" | "hero";
+export type WindowId = "about" | "projects" | "skills" | "contact" | "hero" | "assistant";
 
 export interface WindowState {
   id: WindowId;
@@ -78,6 +78,17 @@ const INITIAL_STATE: PortfolioState = {
       zIndex: 10,
       defaultPosition: { x: 150, y: 70 },
       defaultSize: { width: 760, height: 530 },
+    },
+    assistant: {
+      id: "assistant",
+      title: "AI Portfolio Concierge",
+      iconName: "Bot",
+      isOpen: false,
+      isMinimized: false,
+      isMaximized: false,
+      zIndex: 10,
+      defaultPosition: { x: 180, y: 80 },
+      defaultSize: { width: 420, height: 580 },
     },
   },
 };

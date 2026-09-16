@@ -1,0 +1,52 @@
+[
+  {
+    "id": "intro",
+    "category": "about",
+    "keywords": ["about", "who", "abdallah", "عبد الله", "عبدالله", "نبذة", "مين", "من هو"],
+    "answer": {
+      "en": "Abdallah Edrees is a Frontend Engineer with 2+ years of experience building enterprise ERP and SaaS applications with Vue.js, Nuxt.js, React.js, and TypeScript.",
+      "ar": "عبد الله إدريس مهندس Frontend لديه أكثر من سنتين خبرة في بناء تطبيقات ERP وSaaS باستخدام Vue.js وNuxt.js وReact.js وTypeScript."
+    },
+    "action": "about"
+  },
+  {
+    "id": "experience",
+    "category": "about",
+    "keywords": ["experience", "career", "work", "company", "خبرة", "شغل", "شركات", "عمل"],
+    "answer": {
+      "en": "His experience includes Numo Training, SolutionPlus, and Algoriza, working on enterprise platforms, ERP modules, travel-management products, migrations, testing, and maintainable UI systems.",
+      "ar": "تشمل خبرته Numo Training وSolutionPlus وAlgoriza، والعمل على منصات مؤسسية ووحدات ERP ومنتجات إدارة السفر وترحيل التطبيقات وأنظمة الواجهات القابلة للصيانة والاختبار."
+    },
+    "action": "about"
+  },
+  {
+    "id": "projects",
+    "category": "projects",
+    "keywords": ["projects", "portfolio", "built", "work samples", "مشاريع", "أعمال", "بورتفوليو"],
+    "answer": {
+      "en": "Featured projects include TradeX Platform, a Real Estate Portal, Dream Place, and Headphone Store. Open the Projects window to explore their technologies and links.",
+      "ar": "من أبرز المشاريع TradeX Platform وReal Estate Portal وDream Place وHeadphone Store. افتح نافذة المشاريع لاستكشاف التقنيات والروابط الخاصة بها."
+    },
+    "action": "projects"
+  },
+  {
+    "id": "skills",
+    "category": "skills",
+    "keywords": ["skills", "technology", "stack", "tools", "مهارات", "تقنيات", "تكنولوجي", "أدوات"],
+    "answer": {
+      "en": "His core stack includes Vue.js, Nuxt.js, React.js, TypeScript, Inertia.js, Tailwind CSS, Vitest, Vue Test Utils, Supabase, and modern AI coding tools.",
+      "ar": "تشمل مهاراته الأساسية Vue.js وNuxt.js وReact.js وTypeScript وInertia.js وTailwind CSS وVitest وVue Test Utils وSupabase وأدوات البرمجة الحديثة بالذكاء الاصطناعي."
+    },
+    "action": "skills"
+  },
+  {
+    "id": "contact",
+    "category": "contact",
+    "keywords": ["contact", "hire", "email", "reach", "تواصل", "وظيفة", "إيميل", "بريد", "توظيف"],
+    "answer": {
+      "en": "You can contact Abdallah through the Contact window or email abdallahedreeso2@gmail.com.",
+      "ar": "يمكنك التواصل مع عبد الله من خلال نافذة التواصل أو عبر البريد abdallahedreeso2@gmail.com."
+    },
+    "action": "contact"
+  }
+]

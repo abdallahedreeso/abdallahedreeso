@@ -17,6 +17,7 @@ import {
   FolderGit2,
   Cpu,
   Mail,
+  Bot,
 } from "lucide-react";
 
 interface WindowFrameProps {
@@ -30,6 +31,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
   FolderGit2,
   Cpu,
   Mail,
+  Bot,
 };
 
 export const OSWindowFrame = React.memo(function OSWindowFrame({ id, children }: WindowFrameProps) {
