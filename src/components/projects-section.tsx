@@ -1,243 +1,97 @@
-import React from "react"
-import { motion } from "framer-motion"
-import { ExternalLink, Github, Eye } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import realestateProject from "@/assets/projects/real-state.webp"
-import dreamPlaceProject from "@/assets/projects/dream-place.webp"
-import headphoneStoreProject from "@/assets/projects/headphone-store.webp"
-import tradexPlatformProject from "@/assets/projects/tradex-platform.webp"
+import React from "react";
+import { ArrowUpRight, Github } from "lucide-react";
+import realEstateScreenshot from "@/assets/projects/real-estate-live.webp";
+import otasScreenshot from "@/assets/projects/otas-live.webp";
 
-interface ProjectItem {
-  title: string
-  description: string
-  image: string
-  imageDimensions: { width: number; height: number }
-  tech: string[]
-  liveDemo: string
-  github: string
-  featured: boolean
-}
-
-const projects: ProjectItem[] = [
-  {
-    title: "Real-Estate Management",
-    description: "A comprehensive real estate management platform for property listings, client management, and transaction handling. Built with modern frontend technologies for optimal user experience.",
-    image: realestateProject,
-    imageDimensions: { width: 1000, height: 563 },
-    tech: ["React.js", "Supabase", "Clerk.js", "AntDesign", "Tailwind"],
-    liveDemo: "https://real-estate-management-mu.vercel.app/",
-    github: "https://github.com/abdallahedreeso/real-estate-management",
-    featured: true
-  },
-  {
-    title: "My Dream Place",
-    description: "A comprehensive room booking web application developed during my internship at Algoriza. Features real-time data updates through open-source APIs, ensuring an efficient and intuitive booking process for users.",
-    image: dreamPlaceProject,
-    imageDimensions: { width: 600, height: 400 },
-    tech: ["Vue.js", "Tailwind", "API Integration", "Real-time Updates"],
-    liveDemo: "#",
-    github: "#",
-    featured: true
-  },
-  {
-    title: "Headphone Store Landing Page",
-    description: "A modern and responsive landing page for a headphone store, featuring elegant design, smooth animations, and optimized performance for better user engagement.",
-    image: headphoneStoreProject,
-    imageDimensions: { width: 600, height: 400 },
-    tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-    liveDemo: "#",
-    github: "#",
-    featured: false
-  },
-  {
-    title: "Tradex Platform",
-    description: "A trading platform interface designed for financial operations, featuring real-time data visualization and user-friendly trading tools.",
-    image: tradexPlatformProject,
-    imageDimensions: { width: 600, height: 400 },
-    tech: ["React.js", "TypeScript", "Chart.js", "API Integration"],
-    liveDemo: "#",
-    github: "#",
-    featured: false
-  },
-]
-
-// Static module-scope derived arrays to eliminate per-render array allocations
-const FEATURED_PROJECTS = projects.filter((project) => project.featured)
-const OTHER_PROJECTS = projects.filter((project) => !project.featured)
-
-const FeaturedProjectCard = React.memo(function FeaturedProjectCard({
-  project,
-  index,
-}: {
-  project: ProjectItem
-  index: number
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3, delay: index * 0.1 }}
-    >
-      <Card className="group shadow-elegant hover:shadow-glow transition-all duration-500 overflow-hidden hover:scale-[1.02]">
-        <div className="relative overflow-hidden">
-          <img
-            src={project.image}
-            alt={project.title}
-            width={project.imageDimensions.width}
-            height={project.imageDimensions.height}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-64 transition-transform duration-500 group-hover:scale-110"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <Badge className="bg-primary text-primary-foreground">Featured</Badge>
-          </div>
-          <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex gap-2">
-            <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="flex-1">
-              <Button size="sm" variant="secondary" className="w-full">
-                <Eye className="h-4 w-4 mr-2" />
-                Live Demo
-              </Button>
-            </a>
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex-1">
-              <Button size="sm" variant="secondary" className="w-full">
-                <Github className="h-4 w-4 mr-2" />
-                Code
-              </Button>
-            </a>
-          </div>
-        </div>
-        <CardHeader>
-          <CardTitle className="text-xl">{project.title}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-muted-foreground mb-4">{project.description}</p>
-          <div className="flex flex-wrap gap-2 mb-4">
-            {project.tech.map((tech) => (
-              <Badge key={tech} variant="outline" className="text-xs">
-                {tech}
-              </Badge>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
-  )
-})
-
-const OtherProjectCard = React.memo(function OtherProjectCard({
-  project,
-  index,
-}: {
-  project: ProjectItem
-  index: number
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3, delay: index * 0.08 }}
-    >
-      <Card className="group shadow-elegant hover:shadow-glow transition-all duration-300 hover:scale-[1.02] h-full flex flex-col">
-        <div className="relative overflow-hidden">
-          <img
-            src={project.image}
-            alt={project.title}
-            width={project.imageDimensions.width}
-            height={project.imageDimensions.height}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
-            <Button size="sm" variant="secondary">
-              <Eye className="h-4 w-4" />
-            </Button>
-            <Button size="sm" variant="secondary">
-              <Github className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-        <CardHeader className="flex-grow">
-          <CardTitle className="text-lg">{project.title}</CardTitle>
-          <p className="text-sm text-muted-foreground">{project.description}</p>
-        </CardHeader>
-        <CardContent className="pt-0">
-          <div className="flex flex-wrap gap-1 mb-3">
-            {project.tech.slice(0, 3).map((tech) => (
-              <Badge key={tech} variant="outline" className="text-xs">
-                {tech}
-              </Badge>
-            ))}
-            {project.tech.length > 3 && (
-              <Badge variant="outline" className="text-xs">
-                +{project.tech.length - 3}
-              </Badge>
-            )}
-          </div>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" className="flex-1">
-              <ExternalLink className="h-3 w-3" />
-            </Button>
-            <Button variant="outline" size="sm" className="flex-1">
-              <Github className="h-3 w-3" />
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
-  )
-})
+const DEMO_URL = "https://real-estate-management-mu.vercel.app/";
+const CODE_URL = "https://github.com/abdallahedreeso/real-estate-management";
+const OTAS_URL = "https://www.otas.net/";
 
 export const ProjectsSection = React.memo(function ProjectsSection() {
   return (
-    <section id="projects" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Featured <span className="text-primary">Projects</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Here are some of my recent projects that showcase my skills in frontend development,
-            UI/UX design, and modern web technologies.
+    <section id="projects" className="min-h-full bg-background px-4 py-8 text-foreground sm:px-8 sm:py-12">
+      <div className="mx-auto max-w-6xl">
+        <header className="mb-8 max-w-2xl">
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400">Selected work / 01</p>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Real Estate Management</h2>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">
+            I led the team behind this property marketplace, from planning and UI direction through implementation and code review.
           </p>
-        </motion.div>
+        </header>
 
-        {/* Featured Projects */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-16">
-          {FEATURED_PROJECTS.map((project, index) => (
-            <FeaturedProjectCard key={project.title} project={project} index={index} />
-          ))}
-        </div>
+        <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+          <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the Real Estate live demo" className="block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cyan-500">
+            <img
+              src={realEstateScreenshot}
+              alt="Real Estate live homepage showing the property discovery hero and navigation"
+              width={1280}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              className="aspect-video w-full object-cover object-top"
+            />
+          </a>
+          <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400">My role · Project lead and frontend engineer</p>
+              <h3 className="mt-2 text-xl font-semibold">What I led and built</h3>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
+                I broke the work into tasks, assigned them across the team, chose the UI direction, and reviewed code and delivery. I also built the current interface and new product features.
+              </p>
+              <ul className="mt-4 grid list-disc gap-x-8 gap-y-2 pl-5 text-sm leading-6 text-muted-foreground sm:grid-cols-2">
+                <li>Interactive listing maps, location picking, and GPS utilities</li>
+                <li>Authentication, protected flows, and frontend integration with Supabase</li>
+                <li>Property creation and editing, search filters, and responsive UI</li>
+                <li>Light/dark themes, wishlist interactions, and listing analytics</li>
+                <li>Realtime listing updates, PWA support, and automated UI tests</li>
+              </ul>
+              <div className="mt-4 flex flex-wrap gap-2" aria-label="Project technologies">
+                {["React", "Vite", "Supabase", "Clerk", "Zustand", "Ant Design", "Tailwind CSS"].map((tech) => (
+                  <span key={tech} className="rounded-full border border-border bg-muted/50 px-2.5 py-1 text-xs text-muted-foreground">{tech}</span>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-cyan-600 px-4 text-sm font-medium text-white transition-colors hover:bg-cyan-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500">
+                Live demo <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href={CODE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500">
+                <Github className="h-4 w-4" aria-hidden="true" /> Source code
+              </a>
+            </div>
+          </div>
+        </article>
 
-        {/* Other Projects */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.1 }}
-          className="mb-8"
-        >
-          <h3 className="text-3xl font-bold text-center mb-12">
-            Other <span className="text-primary">Projects</span>
-          </h3>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {OTHER_PROJECTS.map((project, index) => (
-            <OtherProjectCard key={project.title} project={project} index={index} />
-          ))}
-        </div>
+        <article className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-lg lg:grid lg:grid-cols-2">
+          <a href={OTAS_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the OTAS production website" className="block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cyan-500">
+            <img
+              src={otasScreenshot}
+              alt="Screenshot of the public OTAS homepage in Arabic"
+              width={1440}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="h-full min-h-56 w-full object-cover object-top"
+            />
+          </a>
+          <div className="flex flex-col justify-center p-5 sm:p-7">
+            <p className="font-mono text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Selected work / 02 · Production platform</p>
+            <h3 className="mt-3 text-2xl font-semibold">OTAS travel ecosystem</h3>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              At SolutionPlus, I implemented reusable frontend components and integrated REST APIs across the OTAS ecosystem. My broader work there also included contributing to Vue/Nuxt migrations and SEO improvements for Nuxt applications.
+            </p>
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">Image shows the current public OTAS homepage; the contribution summary describes my work during 2024–2025.</p>
+            <div className="mt-4 flex flex-wrap gap-2" aria-label="OTAS work areas">
+              {["Vue", "Nuxt", "REST APIs", "Reusable UI", "SEO"].map((area) => (
+                <span key={area} className="rounded-full border border-border bg-muted/50 px-2.5 py-1 text-xs text-muted-foreground">{area}</span>
+              ))}
+            </div>
+            <a href={OTAS_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-cyan-600 px-4 text-sm font-medium text-white transition-colors hover:bg-cyan-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500">
+              Visit production site <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </article>
       </div>
     </section>
-  )
-})
-
-
+  );
+});

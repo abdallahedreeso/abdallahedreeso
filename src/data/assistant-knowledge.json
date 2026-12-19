@@ -24,8 +24,8 @@
     "category": "projects",
     "keywords": ["projects", "portfolio", "built", "work samples", "مشاريع", "أعمال", "بورتفوليو"],
     "answer": {
-      "en": "Featured projects include TradeX Platform, a Real Estate Portal, Dream Place, and Headphone Store. Open the Projects window to explore their technologies and links.",
-      "ar": "من أبرز المشاريع TradeX Platform وReal Estate Portal وDream Place وHeadphone Store. افتح نافذة المشاريع لاستكشاف التقنيات والروابط الخاصة بها."
+      "en": "Selected work includes Real Estate Management, where Abdallah led the team and built key product features, and OTAS, where he implemented reusable UI components and integrated REST APIs. Open Projects for the public demos and details.",
+      "ar": "تشمل الأعمال المختارة Real Estate Management، حيث قاد عبد الله الفريق وبنى ميزات أساسية، وOTAS، حيث أنشأ مكونات واجهة قابلة لإعادة الاستخدام وربط REST APIs. افتح نافذة المشاريع لرؤية المواقع العامة والتفاصيل."
     },
     "action": "projects"
   },

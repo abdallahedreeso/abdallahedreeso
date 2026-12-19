@@ -46,6 +46,12 @@ const DOCK_ITEMS: DockItemConfig[] = [
     gradient: "from-indigo-500 to-purple-400",
   },
   {
+    id: "projects",
+    label: "Projects",
+    icon: FolderGit2,
+    gradient: "from-sky-500 to-cyan-400",
+  },
+  {
     id: "skills",
     label: "Technical Skills",
     icon: Cpu,
@@ -76,9 +82,12 @@ const OSDockItem = React.memo(function OSDockItem({
     <Tooltip>
       <TooltipTrigger asChild>
         <button
+          type="button"
+          data-dock-item
           onClick={() => onToggle(item.id)}
-          className="relative group flex flex-col items-center focus:outline-none"
+          className="relative group flex flex-col items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
           aria-label={item.label}
+          aria-pressed={Boolean(isOpen && !win?.isMinimized)}
         >
           <motion.div
             whileHover={{ scale: 1.2, y: -4 }}
@@ -138,6 +147,7 @@ export const OSDock = React.memo(function OSDock() {
 
   const [isHovered, setIsHovered] = React.useState(false);
   const navRef = React.useRef<HTMLElement>(null);
+  const focusFirstItemOnExpandRef = React.useRef(false);
 
   // Compact handle mode triggers ONLY on mobile screens when a window is open and active
   const hasActiveWindowOnScreen =
@@ -185,6 +195,7 @@ export const OSDock = React.memo(function OSDock() {
     <TooltipProvider delayDuration={100}>
       <nav
         ref={navRef}
+        aria-label="Portfolio dock"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 select-none max-w-[95vw] transition-all duration-300"
@@ -194,22 +205,26 @@ export const OSDock = React.memo(function OSDock() {
           transition={{ type: "spring", stiffness: 350, damping: 28 }}
           className={`relative flex items-center justify-center rounded-2xl bg-white/80 dark:bg-zinc-900/75 backdrop-blur-2xl border border-white/60 dark:border-white/15 shadow-[0_15px_35px_rgba(0,0,0,0.15)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.7)] transition-all duration-300 ${
             isCompactMode
-              ? "px-4 py-2 cursor-pointer hover:border-cyan-500/50 dark:hover:border-cyan-400/40 hover:shadow-cyan-500/10"
-              : "px-3 py-2.5"
+              ? "px-1.5 py-1.5"
+              : "px-1.5 py-2.5 sm:px-3"
           }`}
-          onClick={() => {
-            if (isCompactMode) setIsHovered(true);
-          }}
         >
           <AnimatePresence mode="wait">
             {isCompactMode ? (
-              <motion.div
+              <motion.button
                 key="compact-handle"
+                type="button"
+                aria-label="Expand dock"
+                aria-expanded={false}
+                onClick={() => {
+                  focusFirstItemOnExpandRef.current = true;
+                  setIsHovered(true);
+                }}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2 }}
-                className="flex items-center gap-2.5 text-xs font-mono text-slate-600 dark:text-zinc-300"
+                className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-xs font-mono text-slate-600 dark:text-zinc-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
               >
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-400 animate-pulse shadow-[0_0_6px_rgba(6,182,212,0.8)]" />
@@ -223,7 +238,7 @@ export const OSDock = React.memo(function OSDock() {
                 <div className="w-8 h-1 rounded-full bg-slate-400/60 dark:bg-zinc-600/80 group-hover:bg-cyan-400 transition-colors" />
 
                 <ChevronUp className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 animate-bounce" />
-              </motion.div>
+              </motion.button>
             ) : (
               <motion.div
                 key="full-dock"
@@ -231,20 +246,27 @@ export const OSDock = React.memo(function OSDock() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.2 }}
-                className="flex items-center gap-2 md:gap-3"
+                onAnimationComplete={() => {
+                  if (focusFirstItemOnExpandRef.current) {
+                    navRef.current?.querySelector<HTMLButtonElement>("[data-dock-item]")?.focus();
+                    focusFirstItemOnExpandRef.current = false;
+                  }
+                }}
+                className="flex items-center gap-1 md:gap-3"
               >
                 {DOCK_ITEMS.map((item) => (
                   <OSDockItem key={item.id} item={item} onToggle={handleToggleWindow} />
                 ))}
 
-                <div className="h-8 w-px bg-slate-300/60 dark:bg-white/15 mx-1" />
+                <div className="h-8 w-px bg-slate-300/60 dark:bg-white/15 mx-0.5 sm:mx-1" />
 
                 {/* Quick Resume Button */}
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button
+                      type="button"
                       onClick={handleDownloadResume}
-                      className="relative group flex flex-col items-center focus:outline-none"
+                      className="relative group flex flex-col items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
                       aria-label="Download Resume"
                     >
                       <motion.div

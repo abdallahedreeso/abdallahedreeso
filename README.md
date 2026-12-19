@@ -52,7 +52,7 @@ Touch-optimized Web OS layout featuring auto-maximized windows, fluid responsive
 - **Terminal / Overview (`hero`)**: Command-line developer intro featuring role overview, stack highlights, custom Chibi Edreeso avatar (`chibi-edreeso.webp`), and instant resume download (`Abdallah_Edrees_Frontend_CV.pdf`).
 - **About Me (`about`)**: In-depth timeline covering 2+ years of professional engineering experience (Numo Training, SolutionPlus, Algoriza), credentials, education, and AI-assisted development workflows.
 - **Technical Skills (`skills`)**: Categorized technical stack including Vue.js, Nuxt.js, React.js, TypeScript, Inertia.js, unit testing frameworks (Vitest, Vue Test Utils), and AI developer tooling (Claude Code, Antigravity, Gemini, Cursor).
-- **Selected Projects (`projects`)**: Portfolio showcase featuring TradeX Platform, Real Estate Portal, Dream Place, and Headphone Store with tech badges, GitHub links, live demos, and webp visual previews.
+- **Selected Projects (`projects`)**: Real Estate Management and OTAS case studies with screenshots from their public production sites and verified links. Also available directly at `/projects`.
 - **Get In Touch (`contact`)**: Interactive contact window powered by EmailJS client integration, Zod schema validation, phone launcher, and one-click clipboard copy functionality.
 
 ---

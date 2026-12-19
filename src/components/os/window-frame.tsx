@@ -126,7 +126,7 @@ export const OSWindowFrame = React.memo(function OSWindowFrame({ id, children }:
             dragControls.start(e);
           }
         }}
-        className={`h-10 px-4 flex items-center justify-between border-b select-none ${
+        className={`h-11 px-2 sm:px-4 flex items-center justify-between border-b select-none ${
           isEffectiveMaximized ? "cursor-default" : "cursor-grab active:cursor-grabbing"
         } transition-colors ${
           isActive
@@ -135,54 +135,66 @@ export const OSWindowFrame = React.memo(function OSWindowFrame({ id, children }:
         }`}
       >
         {/* macOS Traffic Lights */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center">
           <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
               closeWindow(id);
             }}
-            className="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-500 border border-red-600/50 flex items-center justify-center group transition-colors"
+            className="group flex h-11 w-11 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-500"
             title="Close"
-            aria-label="Close Window"
+            aria-label={`Close ${win.title} window`}
           >
-            <X className="w-2 h-2 text-zinc-950 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <span className="flex h-3 w-3 items-center justify-center rounded-full border border-red-600/50 bg-red-500/80 transition-colors group-hover:bg-red-500">
+              <X className="h-2 w-2 text-zinc-950 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+            </span>
           </button>
           <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
               minimizeWindow(id);
             }}
-            className="w-3 h-3 rounded-full bg-amber-500/80 hover:bg-amber-500 border border-amber-600/50 flex items-center justify-center group transition-colors"
+            className="group flex h-11 w-11 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-500"
             title="Minimize"
-            aria-label="Minimize Window"
+            aria-label={`Minimize ${win.title} window`}
           >
-            <Minus className="w-2 h-2 text-zinc-950 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <span className="flex h-3 w-3 items-center justify-center rounded-full border border-amber-600/50 bg-amber-500/80 transition-colors group-hover:bg-amber-500">
+              <Minus className="h-2 w-2 text-zinc-950 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+            </span>
           </button>
           <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
               toggleMaximizeWindow(id);
             }}
-            className="w-3 h-3 rounded-full bg-emerald-500/80 hover:bg-emerald-500 border border-emerald-600/50 flex items-center justify-center group transition-colors"
+            className="group flex h-11 w-11 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-500"
             title={isEffectiveMaximized ? "Restore" : "Maximize"}
-            aria-label="Maximize Window"
+            aria-label={`${isEffectiveMaximized ? "Restore" : "Maximize"} ${win.title} window`}
           >
-            {isEffectiveMaximized ? (
-              <Minimize2 className="w-2 h-2 text-zinc-950 opacity-0 group-hover:opacity-100 transition-opacity" />
-            ) : (
-              <Maximize2 className="w-2 h-2 text-zinc-950 opacity-0 group-hover:opacity-100 transition-opacity" />
-            )}
+            <span className="flex h-3 w-3 items-center justify-center rounded-full border border-emerald-600/50 bg-emerald-500/80 transition-colors group-hover:bg-emerald-500">
+              {isEffectiveMaximized ? (
+                <Minimize2 className="h-2 w-2 text-zinc-950 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+              ) : (
+                <Maximize2 className="h-2 w-2 text-zinc-950 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+              )}
+            </span>
           </button>
         </div>
 
         {/* Window Title & Icon */}
-        <div className="flex items-center gap-2 text-xs font-mono font-medium tracking-wide">
+        <div className="flex min-w-0 items-center gap-2 text-xs font-mono font-medium tracking-wide">
           <IconComponent className={`w-3.5 h-3.5 ${isActive ? "text-cyan-600 dark:text-cyan-400" : "text-slate-400 dark:text-zinc-400"}`} />
-          <span>{win.title}</span>
+          <span className="truncate">{win.title}</span>
         </div>
 
         {/* Action button right side indicator */}
-        <div className="w-12 flex justify-end">
+        <div className="flex w-6 shrink-0 justify-end sm:w-12">
           <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-cyan-500 dark:bg-cyan-400 shadow-[0_0_6px_rgba(6,182,212,0.8)]" : "bg-slate-400 dark:bg-zinc-600"}`} />
         </div>
       </div>

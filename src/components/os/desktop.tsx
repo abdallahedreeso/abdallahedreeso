@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useOpenWindowIds, usePortfolioActions, WindowId } from "@/store/use-portfolio-store";
+import { useOpenWindowIds, usePortfolioActions, useWindow, WindowId } from "@/store/use-portfolio-store";
 import { TopBar } from "@/components/os/top-bar";
 import { OSDock } from "@/components/os/dock";
 import { OSWindowFrame } from "@/components/os/window-frame";
@@ -108,6 +108,13 @@ const DesktopBioCard = React.memo(function DesktopBioCard({
             About
           </Button>
           <Button
+            onClick={() => onOpenWindow("projects")}
+            className="bg-slate-200/60 hover:bg-slate-200/90 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300/60 dark:border-white/15 text-slate-700 dark:text-zinc-200 text-xs gap-2"
+          >
+            <FolderGit2 className="w-4 h-4 text-sky-500 dark:text-sky-400" />
+            Projects
+          </Button>
+          <Button
             onClick={() => onOpenWindow("skills")}
             className="bg-slate-200/60 hover:bg-slate-200/90 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300/60 dark:border-white/15 text-slate-700 dark:text-zinc-200 text-xs gap-2"
           >
@@ -130,13 +137,14 @@ const DesktopBioCard = React.memo(function DesktopBioCard({
 export function DesktopWorkspace() {
   const openWindowIds = useOpenWindowIds();
   const { openWindow, closeWindow } = usePortfolioActions();
+  const assistantWindow = useWindow("assistant");
   const isMobile = useIsMobile();
   const assistantPanelRef = React.useRef<HTMLDivElement>(null);
   const assistantTriggerRef = React.useRef<HTMLButtonElement>(null);
-  const isAssistantOpen = openWindowIds.includes("assistant");
+  const isAssistantVisible = assistantWindow.isOpen && !assistantWindow.isMinimized;
 
   React.useEffect(() => {
-    if (!isAssistantOpen || isMobile) return;
+    if (!isAssistantVisible || isMobile) return;
 
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
@@ -150,7 +158,7 @@ export function DesktopWorkspace() {
 
     document.addEventListener("pointerdown", handlePointerDown);
     return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [closeWindow, isAssistantOpen, isMobile]);
+  }, [closeWindow, isAssistantVisible, isMobile]);
 
   return (
     <div className="w-screen h-screen relative overflow-hidden bg-slate-100/90 dark:bg-[#030712] text-slate-800 dark:text-zinc-100 flex flex-col select-none transition-colors duration-300">
@@ -184,18 +192,20 @@ export function DesktopWorkspace() {
         </AnimatePresence>
       </main>
 
-      <Button
-        ref={assistantTriggerRef}
-        onClick={() => openWindow("assistant")}
-        className="fixed bottom-28 right-4 z-[55] rounded-full border border-cyan-400/40 bg-cyan-500/15 text-cyan-700 shadow-lg shadow-cyan-500/10 backdrop-blur-xl hover:bg-cyan-500/25 dark:text-cyan-300"
-        size="icon"
-        aria-label="Open AI portfolio assistant"
-      >
-        <Bot className="h-5 w-5" />
-      </Button>
+      {!isAssistantVisible && (
+        <Button
+          ref={assistantTriggerRef}
+          onClick={() => openWindow("assistant")}
+          className="fixed bottom-28 right-4 z-[55] rounded-full border border-cyan-400/40 bg-cyan-500/15 text-cyan-700 shadow-lg shadow-cyan-500/10 backdrop-blur-xl hover:bg-cyan-500/25 dark:text-cyan-300"
+          size="icon"
+          aria-label="Open AI portfolio assistant"
+        >
+          <Bot className="h-5 w-5" />
+        </Button>
+      )}
 
       <AnimatePresence>
-        {isAssistantOpen && !isMobile && (
+        {isAssistantVisible && !isMobile && (
           <motion.div
             ref={assistantPanelRef}
             key="desktop-ai-assistant"
